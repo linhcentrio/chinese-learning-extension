@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrungMeister — Phân Tích</title>
+    <link rel="stylesheet" href="sidepanel.css">
+</head>
+
+<body>
+    <div class="panel-container">
+        <!-- Header -->
+        <header class="panel-header">
+            <div class="header-left">
+                <span class="header-logo">🇹🇼</span>
+                <h1 class="header-title">TrungMeister</h1>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="btn-settings" title="Cài đặt">⚙️</button>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="translate">
+                <span class="tab-icon">📖</span>
+                <span class="tab-label">Dịch</span>
+            </button>
+            <button class="tab-btn" data-tab="grammar">
+                <span class="tab-icon">📝</span>
+                <span class="tab-label">Ngữ pháp</span>
+            </button>
+            <button class="tab-btn" data-tab="vocab">
+                <span class="tab-icon">🔤</span>
+                <span class="tab-label">Từ vựng</span>
+            </button>
+            <button class="tab-btn" data-tab="listen">
+                <span class="tab-icon">🔊</span>
+                <span class="tab-label">Nghe</span>
+            </button>
+            <button class="tab-btn" data-tab="speak">
+                <span class="tab-icon">🎤</span>
+                <span class="tab-label">Nói</span>
+            </button>
+        </nav>
+
+        <!-- Tab Content -->
+        <main class="tab-content">
+            <!-- ===== TRANSLATE TAB ===== -->
+            <section class="tab-pane active" id="pane-translate">
+                <div class="input-group">
+                    <textarea id="input-text" placeholder="Chọn text trên trang hoặc nhập tiếng Trung tại đây..."
+                        rows="3"></textarea>
+                    <div class="input-actions">
+                        <button class="sm-btn" id="btn-paste">📋 Dán</button>
+                        <button class="sm-btn primary" id="btn-translate">🔍 Phân tích</button>
+                    </div>
+                </div>
+
+                <!-- Phonetic Result -->
+                <div class="result-section hidden" id="section-phonetic">
+                    <h3 class="section-title">
+                        <span class="section-icon">🔤</span> Phiên âm
+                    </h3>
+                    <div class="result-card" id="result-phonetic"></div>
+                </div>
+
+                <!-- Translation Result -->
+                <div class="result-section hidden" id="section-translation">
+                    <h3 class="section-title">
+                        <span class="section-icon">🇻🇳</span> Dịch nghĩa
+                    </h3>
+                    <div class="result-card" id="result-translation">
+                        <div class="loading-indicator">
+                            <div class="spinner"></div>
+                            <span>Đang dịch...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Word Breakdown -->
+                <div class="result-section hidden" id="section-words">
+                    <h3 class="section-title">
+                        <span class="section-icon">📚</span> Phân tích từng từ
+                    </h3>
+                    <div class="word-list" id="result-words"></div>
+                </div>
+            </section>
+
+            <!-- ===== GRAMMAR TAB ===== -->
+            <section class="tab-pane" id="pane-grammar">
+                <div class="input-group">
+                    <textarea id="grammar-input" placeholder="Nhập hoặc dán câu tiếng Trung để phân tích ngữ pháp..." rows="2"></textarea>
+                    <div class="input-actions">
+                        <button class="sm-btn primary" id="btn-grammar">📝 Phân tích ngữ pháp</button>
+                    </div>
+                </div>
+                <div class="empty-state" id="grammar-empty">
+                    <span class="empty-icon">📝</span>
+                    <p class="empty-text">Chọn văn bản tiếng Trung trên trang hoặc nhập phía trên</p>
+                    <p class="empty-hint">5 lớp: Câu → Từ vựng → Ngữ pháp → Ngữ cảnh → Luyện tập</p>
+                </div>
+                <div id="grammar-result" class="result-card hidden"></div>
+            </section>
+
+            <!-- ===== VOCAB TAB ===== -->
+            <section class="tab-pane" id="pane-vocab">
+                <div class="empty-state">
+                    <span class="empty-icon">🔤</span>
+                    <p class="empty-text">Click vào từ trên trang để xem chi tiết từ vựng</p>
+                </div>
+                <div id="vocab-detail" class="hidden">
+                    <div class="vocab-card">
+                        <div class="vocab-word" id="vocab-word"></div>
+                        <div class="vocab-phonetic" id="vocab-phonetic"></div>
+                        <div class="vocab-meaning" id="vocab-meaning"></div>
+                        <div class="vocab-examples" id="vocab-examples"></div>
+                        <div class="vocab-actions">
+                            <button class="sm-btn" id="btn-speak-word">🔊 Nghe</button>
+                            <button class="sm-btn" id="btn-practice-word">🎤 Luyện</button>
+                            <button class="sm-btn primary" id="btn-save-word">📝 Lưu flashcard</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== LISTEN TAB ===== -->
+            <section class="tab-pane" id="pane-listen">
+                <div class="listen-controls">
+                    <div class="speed-control">
+                        <label>Tốc độ:</label>
+                        <input type="range" id="speed-slider" min="0.5" max="2.0" step="0.1" value="1.0" title="Tốc độ phát âm">
+                        <span id="speed-value">1.0x</span>
+                    </div>
+                    <div class="listen-actions">
+                        <button class="sm-btn" id="btn-listen-word">📝 Từ đã chọn</button>
+                        <button class="sm-btn" id="btn-listen-sentence">📄 Cả câu</button>
+                        <button class="sm-btn" id="btn-listen-paragraph">📃 Cả đoạn</button>
+                    </div>
+                </div>
+                <div class="tts-status" id="tts-status">
+                    <span class="empty-icon">🔊</span>
+                    <p class="empty-text">Chọn văn bản và bấm nghe</p>
+                </div>
+            </section>
+
+            <!-- ===== SPEAK TAB (Enhanced) ===== -->
+            <section class="tab-pane" id="pane-speak">
+                <div class="speak-controls">
+                    <div class="input-group speak-input-group">
+                        <textarea id="speak-target-input" placeholder="Nhập câu tiếng Trung bạn muốn luyện phát âm..."
+                            rows="2" class="speak-target-textarea"
+                            title="Nhập câu tiếng Trung để luyện phát âm"></textarea>
+                    </div>
+                    <div class="speak-target" id="speak-target">
+                        <p class="empty-text">Nhập câu phía trên hoặc chọn từ trên trang → giữ nút ghi âm để luyện</p>
+                    </div>
+                    <div id="speak-interim" class="speak-interim hidden">
+                    </div>
+                    <button class="btn-record" id="btn-record" disabled>
+                        <span class="record-icon">🎤</span>
+                        <span class="record-text">Giữ để ghi âm</span>
+                    </button>
+                    <div class="speak-result hidden" id="speak-result">
+                        <div class="accuracy-bar">
+                            <div class="accuracy-fill" id="accuracy-fill"></div>
+                        </div>
+                        <p class="accuracy-text" id="accuracy-text"></p>
+                        <div class="speak-feedback" id="speak-feedback"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../modules/stt-engine.js"></script>
+    <script src="sidepanel.js"></script>
+</body>
+
+</html>

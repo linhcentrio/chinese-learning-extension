@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrungMeister — Dashboard Học Tập</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar Nav -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-logo">🇹🇼</span>
+                <h1 class="sidebar-title">TrungMeister</h1>
+            </div>
+
+            <!-- User Profile -->
+            <div class="sidebar-user" id="sidebar-user">
+                <div class="user-avatar" id="user-avatar">👤</div>
+                <div class="user-info">
+                    <span class="user-name" id="user-name">Chưa đăng nhập</span>
+                    <span class="user-level" id="user-level">---</span>
+                </div>
+                <button class="user-login-btn" id="btn-login-sidebar" title="Đăng nhập">🔑</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-view="overview">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Tổng quan</span>
+                </button>
+                <button class="nav-item" data-view="flashcards">
+                    <span class="nav-icon">🃏</span>
+                    <span class="nav-text">Flashcards</span>
+                    <span class="nav-badge" id="badge-due">0</span>
+                </button>
+                <button class="nav-item" data-view="grammar">
+                    <span class="nav-icon">📐</span>
+                    <span class="nav-text">Ngữ pháp</span>
+                </button>
+                <button class="nav-item" data-view="games">
+                    <span class="nav-icon">🎮</span>
+                    <span class="nav-text">Mini Games</span>
+                </button>
+                <button class="nav-item" data-view="vocabulary">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-text">Từ vựng</span>
+                </button>
+                <button class="nav-item" data-view="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Cài đặt</span>
+                </button>
+                <button class="nav-item" data-view="help">
+                    <span class="nav-icon">❓</span>
+                    <span class="nav-text">Trợ giúp</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- ===== OVERVIEW ===== -->
+            <section class="view active" id="view-overview">
+                <h2 class="view-title">📊 Tổng Quan Học Tập</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card gradient-purple">
+                        <div class="stat-number" id="ov-total-words">0</div>
+                        <div class="stat-desc">Từ đã học</div>
+                    </div>
+                    <div class="stat-card gradient-blue">
+                        <div class="stat-number" id="ov-due">0</div>
+                        <div class="stat-desc">Cần ôn tập</div>
+                    </div>
+                    <div class="stat-card gradient-green">
+                        <div class="stat-number" id="ov-accuracy">0%</div>
+                        <div class="stat-desc">Độ chính xác</div>
+                    </div>
+                    <div class="stat-card gradient-orange">
+                        <div class="stat-number" id="ov-streak">0</div>
+                        <div class="stat-desc">Ngày streak</div>
+                    </div>
+                </div>
+
+                <div class="overview-grid">
+                    <div class="ov-card">
+                        <h3>📈 Tiến trình CEFR</h3>
+                        <div class="cefr-bar">
+                            <div class="cefr-level active">A1</div>
+                            <div class="cefr-level">A2</div>
+                            <div class="cefr-level">B1</div>
+                            <div class="cefr-level">B2</div>
+                            <div class="cefr-level">C1</div>
+                        </div>
+                        <p class="cefr-desc">Bạn đang ở mức A1 — Người mới bắt đầu</p>
+                    </div>
+                    <div class="ov-card">
+                        <h3>🏆 Thành tích</h3>
+                        <div class="badges" id="badges-container">
+                            <div class="badge earned">🌱 Khởi đầu</div>
+                            <div class="badge">📖 100 từ</div>
+                            <div class="badge">🔥 7 ngày streak</div>
+                            <div class="badge">🎯 90% chính xác</div>
+                        </div>
+                    </div>
+                    <div class="ov-card">
+                        <h3>⚡ Hành động nhanh</h3>
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="switchView('flashcards')">🃏 Ôn flashcard</button>
+                            <button class="action-btn" onclick="switchView('grammar')">📐 Luyện ngữ pháp</button>
+                            <button class="action-btn" onclick="switchView('games')">🎮 Chơi game</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== FLASHCARDS ===== -->
+            <section class="view" id="view-flashcards">
+                <h2 class="view-title">🃏 Flashcard — Ôn Tập Cách Quãng</h2>
+
+                <div id="fc-review-area" style="display:none">
+                    <div class="flashcard" id="flashcard">
+                        <div class="fc-front" id="fc-front">
+                            <div class="fc-word" id="fc-word">漢字</div>
+                            <div class="fc-phonetic" id="fc-phonetic">/hàn zì/</div>
+                            <div class="fc-hint">Bấm để xem nghĩa</div>
+                        </div>
+                        <div class="fc-back" id="fc-back" style="display:none">
+                            <div class="fc-meaning" id="fc-meaning">Nghĩa</div>
+                            <div class="fc-example" id="fc-example"></div>
+                            <div class="fc-mnemonic" id="fc-mnemonic"></div>
+                        </div>
+                    </div>
+                    <div class="fc-controls" id="fc-controls" style="display:none">
+                        <button class="fc-btn fc-again" data-quality="1">😵 Quên</button>
+                        <button class="fc-btn fc-hard" data-quality="3">😐 Khó</button>
+                        <button class="fc-btn fc-good" data-quality="4">😊 Nhớ</button>
+                        <button class="fc-btn fc-easy" data-quality="5">🤩 Dễ</button>
+                    </div>
+                    <div class="fc-progress">
+                        <span id="fc-progress-text">0/0</span>
+                    </div>
+                </div>
+
+                <div id="fc-empty" class="empty-state">
+                    <span class="empty-icon">🎉</span>
+                    <p class="empty-text">Không có flashcard cần ôn!</p>
+                    <p class="empty-hint">Thêm từ mới bằng cách click vào từ trên trang web tiếng Trung.</p>
+                </div>
+
+                <div class="fc-section">
+                    <h3>📋 Tất cả flashcards</h3>
+                    <div class="fc-search">
+                        <input type="text" id="fc-search-input" placeholder="Tìm kiếm từ..." title="Tìm kiếm flashcard">
+                    </div>
+                    <div class="fc-table" id="fc-table"></div>
+                </div>
+            </section>
+
+            <!-- ===== GRAMMAR ===== -->
+            <section class="view" id="view-grammar">
+                <h2 class="view-title">📐 Luyện Ngữ Pháp Tiếng Trung</h2>
+
+                <div class="grammar-categories">
+                    <div class="grammar-card" data-exercise="tones">
+                        <span class="gc-icon">🎵</span>
+                        <h4>聲調 (Thanh điệu)</h4>
+                        <p>Luyện 4 thanh + thanh nhẹ</p>
+                    </div>
+                    <div class="grammar-card" data-exercise="measure">
+                        <span class="gc-icon">📝</span>
+                        <h4>量詞 (Lượng từ)</h4>
+                        <p>Chọn lượng từ đúng cho danh từ</p>
+                    </div>
+                    <div class="grammar-card" data-exercise="word_order">
+                        <span class="gc-icon">🧩</span>
+                        <h4>語序 (Thứ tự từ)</h4>
+                        <p>Chủ-Vị-Tân, thời gian-địa điểm</p>
+                    </div>
+                    <div class="grammar-card" data-exercise="ba_sentence">
+                        <span class="gc-icon">🔗</span>
+                        <h4>把字句 / 被動</h4>
+                        <p>Câu chủ động và bị động</p>
+                    </div>
+                    <div class="grammar-card" data-exercise="complement">
+                        <span class="gc-icon">📐</span>
+                        <h4>補語 (Bổ ngữ)</h4>
+                        <p>Kết quả, trình độ, khả năng</p>
+                    </div>
+                    <div class="grammar-card" data-exercise="aspect">
+                        <span class="gc-icon">⏰</span>
+                        <h4>Thể (Aspect)</h4>
+                        <p>了, 過, 著, 正在</p>
+                    </div>
+                </div>
+
+                <div id="grammar-exercise" style="display:none">
+                    <div class="exercise-header">
+                        <h3 id="exercise-title">Bài tập</h3>
+                        <span id="exercise-score">0/0</span>
+                    </div>
+                    <div id="exercise-content"></div>
+                    <div class="exercise-actions">
+                        <button class="action-btn" id="btn-check-answer">✅ Kiểm tra</button>
+                        <button class="action-btn" id="btn-next-exercise">➡️ Tiếp theo</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== GAMES ===== -->
+            <section class="view" id="view-games">
+                <h2 class="view-title">🎮 Mini Games — Học Vui</h2>
+
+                <div class="games-grid">
+                    <div class="game-card" data-game="memory">
+                        <span class="game-icon">🧠</span>
+                        <h4>Memory Match</h4>
+                        <p>Nối từ Trung với nghĩa Việt</p>
+                        <button class="action-btn" onclick="startGame('memory')">Chơi</button>
+                    </div>
+                    <div class="game-card" data-game="scramble">
+                        <span class="game-icon">🔀</span>
+                        <h4>Stroke Order</h4>
+                        <p>Luyện nét bút chữ Hán</p>
+                        <button class="action-btn" onclick="startGame('scramble')">Chơi</button>
+                    </div>
+                    <div class="game-card" data-game="hangman">
+                        <span class="game-icon">🪢</span>
+                        <h4>Đoán Chữ</h4>
+                        <p>Đoán chữ Hán từ gợi ý</p>
+                        <button class="action-btn" onclick="startGame('hangman')">Chơi</button>
+                    </div>
+                    <div class="game-card" data-game="quiz">
+                        <span class="game-icon">❓</span>
+                        <h4>Quiz</h4>
+                        <p>Trắc nghiệm nhanh từ vựng</p>
+                        <button class="action-btn" onclick="startGame('quiz')">Chơi</button>
+                    </div>
+                </div>
+
+                <div id="game-area" style="display:none">
+                    <div id="game-content"></div>
+                </div>
+            </section>
+
+            <!-- ===== VOCABULARY ===== -->
+            <section class="view" id="view-vocabulary">
+                <h2 class="view-title">📚 Ngân Hàng Từ Vựng</h2>
+                <div class="vocab-filter">
+                    <select id="vocab-level-filter" title="Lọc theo level">
+                        <option value="all">Tất cả level</option>
+                        <option value="A1">A1</option>
+                        <option value="A2">A2</option>
+                        <option value="B1">B1</option>
+                    </select>
+                    <select id="vocab-type-filter" title="Lọc theo loại từ">
+                        <option value="all">Tất cả loại</option>
+                        <option value="名詞">名詞 (Danh từ)</option>
+                        <option value="動詞">動詞 (Động từ)</option>
+                        <option value="形容詞">形容詞 (Tính từ)</option>
+                    </select>
+                    <input type="text" id="vocab-search" placeholder="Tìm từ..." title="Tìm kiếm từ vựng">
+                </div>
+                <div id="vocab-list" class="vocab-grid"></div>
+            </section>
+
+            <!-- ===== SETTINGS ===== -->
+            <section class="view" id="view-settings">
+                <div class="settings-shell">
+                    <div class="settings-page-header">
+                        <h2 class="view-title">⚙️ Cài Đặt</h2>
+                        <p class="settings-page-desc">Chỉnh các tuỳ chọn học tập và test TTS trực tiếp trong extension.</p>
+                    </div>
+
+                    <div class="settings-layout">
+                        <div class="settings-group">
+                            <h3>🤖 Gemini API</h3>
+                            <div class="setting-item">
+                                <label>Chế độ API</label>
+                                <select id="setting-api-mode" title="Chọn chế độ API">
+                                    <option value="auto">Tự động (CDP → OAuth)</option>
+                                    <option value="cdp">CDP (Gemini Tab)</option>
+                                    <option value="oauth">OAuth (Chính thức)</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label>Trạng thái API</label>
+                                <span id="api-status-text" class="setting-value">Đang kiểm tra...</span>
+                            </div>
+                            <div class="settings-actions">
+                                <button class="action-btn" id="btn-test-api">🔍 Test API</button>
+                                <button class="action-btn" id="btn-auth-oauth">🔐 Mở Gemini Login</button>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>📝 Phiên Âm</h3>
+                            <div class="setting-item">
+                                <label>Tự động bật trên trang tiếng Trung</label>
+                                <input type="checkbox" id="setting-auto-detect" checked title="Tự động phát hiện tiếng Trung">
+                            </div>
+                            <div class="setting-item">
+                                <label>Hiển thị phiên âm</label>
+                                <input type="checkbox" id="setting-show-phonetic" checked title="Hiện phiên âm">
+                            </div>
+                        </div>
+
+                        <div class="settings-group settings-group-wide">
+                            <h3>🔊 TTS / STT</h3>
+                            <div class="setting-item">
+                                <label>Tốc độ mặc định</label>
+                                <div class="setting-inline-control">
+                                    <input type="range" id="setting-tts-rate" min="0.5" max="2.0" step="0.1" value="1.0"
+                                        title="Tốc độ TTS">
+                                    <span id="tts-rate-value">1.0x</span>
+                                </div>
+                            </div>
+
+                            <div class="tts-test-panel">
+                                <div class="tts-test-header">
+                                    <span id="tts-engine-status" class="tts-status-badge">Đang kiểm tra TTS...</span>
+                                    <span id="tts-voice-count" class="setting-value">0 giọng đọc</span>
+                                </div>
+
+                                <div class="setting-item setting-item-stack">
+                                    <label for="setting-tts-voice">Giọng đọc</label>
+                                    <select id="setting-tts-voice" title="Chọn giọng đọc TTS"></select>
+                                </div>
+
+                                <div class="setting-item setting-item-stack">
+                                    <label for="setting-tts-sample">Đoạn test TTS</label>
+                                    <textarea id="setting-tts-sample" rows="3" title="Nhập đoạn tiếng Trung để test TTS">今天天氣很好，我們一起去公園散步吧。</textarea>
+                                </div>
+
+                                <div class="settings-actions settings-actions-tight">
+                                    <button class="action-btn" id="btn-tts-refresh">🔄 Tải giọng đọc</button>
+                                    <button class="action-btn primary" id="btn-tts-test">▶ Test TTS</button>
+                                    <button class="action-btn" id="btn-tts-test-bg">🧪 Test qua Background</button>
+                                    <button class="action-btn" id="btn-tts-scan">🔎 Quét voice chạy được</button>
+                                    <button class="action-btn" id="btn-tts-stop">⏹ Dừng</button>
+                                </div>
+
+                                <div class="tts-cloud-panel">
+                                    <div class="tts-cloud-title">☁ Google Cloud TTS</div>
+
+                                    <div class="setting-item setting-item-stack">
+                                        <label for="setting-google-tts-key">Google Cloud API key</label>
+                                        <input type="password" id="setting-google-tts-key" placeholder="AIza..." autocomplete="off">
+                                    </div>
+
+                                    <div class="setting-item setting-item-stack">
+                                        <label for="setting-google-tts-voice">Google Cloud voice</label>
+                                        <select id="setting-google-tts-voice" title="Chọn voice Google Cloud TTS">
+                                            <option value="cmn-TW-Wavenet-A">cmn-TW-Wavenet-A (Nữ)</option>
+                                            <option value="cmn-TW-Wavenet-B">cmn-TW-Wavenet-B (Nam)</option>
+                                            <option value="cmn-TW-Wavenet-C">cmn-TW-Wavenet-C (Nam)</option>
+                                            <option value="cmn-CN-Wavenet-A">cmn-CN-Wavenet-A (Nữ)</option>
+                                            <option value="cmn-CN-Wavenet-B">cmn-CN-Wavenet-B (Nam)</option>
+                                            <option value="cmn-CN-Wavenet-C">cmn-CN-Wavenet-C (Nam)</option>
+                                            <option value="cmn-CN-Wavenet-D">cmn-CN-Wavenet-D (Nữ)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="setting-item">
+                                        <label>Dùng Google Cloud làm fallback</label>
+                                        <input type="checkbox" id="setting-google-tts-fallback" title="Dùng Google Cloud TTS khi voice local lỗi">
+                                    </div>
+
+                                    <div class="settings-actions settings-actions-tight">
+                                        <button class="action-btn" id="btn-save-google-tts">💾 Lưu Cloud TTS</button>
+                                        <button class="action-btn primary" id="btn-test-google-tts">☁ Test Google Cloud</button>
+                                    </div>
+                                </div>
+
+                                <div id="tts-test-status" class="tts-test-status">Bấm Test TTS để kiểm tra trực tiếp trong extension.</div>
+                                <pre id="tts-test-log" class="tts-test-log">[TTS] Chưa có log.</pre>
+                            </div>
+                        </div>
+
+                        <div class="settings-group settings-group-wide">
+                            <h3>📊 Dữ liệu</h3>
+                            <div class="settings-actions settings-actions-tight">
+                                <button class="action-btn" id="btn-export">📥 Export dữ liệu</button>
+                                <button class="action-btn" id="btn-import">📤 Import dữ liệu</button>
+                                <button class="action-btn danger" id="btn-reset">🗑️ Xóa tất cả dữ liệu</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== HELP ===== -->
+            <section class="view" id="view-help">
+                <h2 class="view-title">❓ Trợ Giúp — TrungMeister</h2>
+
+                <div class="help-section">
+                    <h3>🚀 Bắt Đầu Nhanh</h3>
+                    <div class="help-steps">
+                        <div class="help-step"><span class="step-num">1</span><div><strong>Cài đặt</strong> — Extension tự kích hoạt trên mọi trang web</div></div>
+                        <div class="help-step"><span class="step-num">2</span><div><strong>Duyệt web tiếng Trung</strong> — Mở bất kỳ trang tiếng Trung (wiki, tin tức, v.v.)</div></div>
+                        <div class="help-step"><span class="step-num">3</span><div><strong>Phiên âm tự động</strong> — Hover vào từ để xem phiên âm Việt hóa</div></div>
+                        <div class="help-step"><span class="step-num">4</span><div><strong>Thêm flashcard</strong> — Click chuột phải → "Thêm vào Flashcard"</div></div>
+                        <div class="help-step"><span class="step-num">5</span><div><strong>Ôn tập</strong> — Vào Dashboard → Flashcards để ôn SRS</div></div>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>🎵 Bảng Phiên Âm Tiếng Trung (Pinyin → Việt)</h3>
+                    <p class="help-desc">TrungMeister chuyển Pinyin tiếng Trung sang phiên âm gần đúng tiếng Việt.</p>
+                    <div class="phonetic-tables">
+                        <table class="phonetic-table">
+                            <thead><tr><th>Pinyin</th><th>Phiên âm Việt</th><th>Ví dụ</th></tr></thead>
+                            <tbody>
+                                <tr><td>zh</td><td>tr</td><td>中 (zhōng) → <em>trung</em></td></tr>
+                                <tr><td>ch</td><td>xh</td><td>吃 (chī) → <em>xư</em></td></tr>
+                                <tr><td>sh</td><td>s</td><td>山 (shān) → <em>san</em></td></tr>
+                                <tr><td>x</td><td>x (nhẹ)</td><td>學 (xué) → <em>xuê</em></td></tr>
+                                <tr><td>q</td><td>ch</td><td>請 (qǐng) → <em>chỉnh</em></td></tr>
+                                <tr><td>j</td><td>ch (nhẹ)</td><td>家 (jiā) → <em>chia</em></td></tr>
+                                <tr><td>r</td><td>r (ươn)</td><td>人 (rén) → <em>rơn</em></td></tr>
+                                <tr><td>ü</td><td>uy</td><td>魚 (yú) → <em>úy</em></td></tr>
+                                <tr><td>-ong</td><td>ung</td><td>紅 (hóng) → <em>húng</em></td></tr>
+                                <tr><td>-ang</td><td>ang</td><td>光 (guāng) → <em>quang</em></td></tr>
+                                <tr><td>-ian</td><td>iên</td><td>天 (tiān) → <em>thiên</em></td></tr>
+                                <tr><td>thanh 1 (ˉ)</td><td>ngang</td><td>mā = ma (ngang)</td></tr>
+                                <tr><td>thanh 2 (ˊ)</td><td>sắc</td><td>má = má (sắc)</td></tr>
+                                <tr><td>thanh 3 (ˇ)</td><td>hỏi</td><td>mǎ = mả (hỏi)</td></tr>
+                                <tr><td>thanh 4 (ˋ)</td><td>nặng</td><td>mà = mạ (nặng)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>⌨️ Phím Tắt</h3>
+                    <div class="shortcut-grid">
+                        <div class="shortcut-item"><kbd>Right-click</kbd><span>Menu: Dịch, Đọc, Luyện, Thêm flashcard</span></div>
+                        <div class="shortcut-item"><kbd>Hover</kbd><span>Xem phiên âm tự động (khi overlay bật)</span></div>
+                        <div class="shortcut-item"><kbd>Popup icon</kbd><span>Xem stats nhanh, bật/tắt overlay</span></div>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>🤖 AI Providers</h3>
+                    <p class="help-desc">TrungMeister hỗ trợ nhiều AI providers cho các tính năng nâng cao:</p>
+                    <div class="provider-help-grid">
+                        <div class="provider-help-card">
+                            <h4>🌐 Gemini Web (Mặc định)</h4>
+                            <p>Sử dụng session Gemini trên trình duyệt. Không cần API key.</p>
+                        </div>
+                        <div class="provider-help-card">
+                            <h4>⚡ OpenAI / Codex</h4>
+                            <p>Dùng API key hoặc Codex OAuth device code login.</p>
+                        </div>
+                        <div class="provider-help-card">
+                            <h4>💎 Gemini API</h4>
+                            <p>Official Gemini REST API key từ Google AI Studio.</p>
+                        </div>
+                        <div class="provider-help-card">
+                            <h4>💻 Gemini CLI</h4>
+                            <p>Google OAuth login cho Gemini CLI endpoints.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>❓ FAQ</h3>
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary>Phiên âm không hiện trên trang web?</summary>
+                            <p>Kiểm tra: (1) Extension đã bật, (2) Trang có nội dung tiếng Trung, (3) Auto-detect đang bật trong Cài đặt. Thử refresh trang.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Làm sao kết nối Gemini AI?</summary>
+                            <p>Cài đặt → Chọn API Provider → Nhập API key hoặc dùng OAuth login. Gemini Web tự lấy session nếu bạn đã đăng nhập gemini.google.com.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Flashcard được lưu ở đâu?</summary>
+                            <p>Flashcard lưu trong chrome.storage.local. Dùng Export trong Cài đặt để backup. Dữ liệu sẽ mất nếu gỡ extension mà không backup.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Extension có hỗ trợ trình duyệt nào?</summary>
+                            <p>Chrome, Edge, Brave, và các trình duyệt Chromium-based (Manifest V3).</p>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="help-section help-footer">
+                    <p>TrungMeister v6.2 — Extension học tiếng Trung cho người Việt</p>
+                    <p style="font-size:11px;color:#475569;margin-top:4px">Built with ❤️ by CentrioAI</p>
+                </div>
+            </section>
+
+            <!-- ===== LOGIN / PROFILE ===== -->
+            <section class="view" id="view-login">
+                <h2 class="view-title">🔑 Tài Khoản</h2>
+
+                <div id="login-panel" class="login-container">
+                    <div class="login-card">
+                        <div class="login-icon">🇹🇼</div>
+                        <h3 class="login-heading">Đăng nhập TrungMeister</h3>
+                        <p class="login-desc">Đăng nhập để lưu tiến độ học tập, đồng bộ flashcard và theo dõi streak.</p>
+
+                        <button class="login-btn google-btn" id="btn-login-google">
+                            <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#ffc107" d="M43.6 20.1H42V20H24v8h11.3C33.9 33.5 29.4 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.2-2.7-.4-3.9z"/><path fill="#ff3d00" d="M6.3 14.7l6.6 4.8C14.5 15.5 18.8 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4caf50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.4 0-9.9-3.5-11.5-8.3l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976d2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.2-2.7-.4-3.9z"/></svg>
+                            Đăng nhập bằng Google
+                        </button>
+
+                        <div class="login-divider"><span>hoặc</span></div>
+
+                        <div class="login-local">
+                            <input type="text" id="login-name" placeholder="Tên hiển thị" class="login-input">
+                            <button class="login-btn local-btn" id="btn-login-local">🚀 Bắt đầu học (không cần tài khoản)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="profile-panel" class="profile-container">
+                    <div class="profile-card">
+                        <div class="profile-avatar" id="profile-avatar">👤</div>
+                        <div class="profile-info">
+                            <h3 id="profile-name">---</h3>
+                            <p id="profile-email">---</p>
+                        </div>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="profile-stat"><span class="ps-number" id="ps-words">0</span><span class="ps-label">Từ vựng</span></div>
+                        <div class="profile-stat"><span class="ps-number" id="ps-streak">0🔥</span><span class="ps-label">Streak</span></div>
+                        <div class="profile-stat"><span class="ps-number" id="ps-sessions">0</span><span class="ps-label">Phiên học</span></div>
+                        <div class="profile-stat"><span class="ps-number" id="ps-flashcards">0</span><span class="ps-label">Flashcards</span></div>
+                    </div>
+                    <button class="login-btn logout-btn" id="btn-logout">🚪 Đăng xuất</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../modules/srs-engine.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
